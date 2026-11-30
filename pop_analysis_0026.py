@@ -1,5 +1,6 @@
-﻿from dataclasses import dataclass, asdict
-import math, json
+﻿
+el: Tanzania (2026-2038)
+from dataclasses import dataclassimport math, json
 
 @dataclass
 class PopulationModel:
@@ -19,7 +20,7 @@ class PopulationModel:
                                                                         return round(self.project(years) / self.area_km2, 2)
 
                                                                         def simulate_0026() -> dict:
-                                                                                m = PopulationModel('Tanzania', 68500000, 945087, 2.21, 37.4)
+                                                                                m = PopulationModel('Tanzania', 68500000, 945087, 2.48, 37.4)
                                                                                     return {'region': m.region, 'year': 2038, 'pop': m.project(12), 'urban': m.urban_pop(12), 'density': m.density(12), 'meta': asdict(m)}
 
                                                                                     if __name__ == '__main__':
