@@ -1,15 +1,22 @@
-﻿f.growth_pct / 100.0) ** years)))
+﻿
+l: Nonefrom dataclasses import dataclass, asdict
+import math, json
 
-    def urban_pop(self, years: int) -> int:
-                return int(round(self.project(years) * (self.urban_pct / 100.0)))
+@dataclass
+class PopulationModel:
+        region: str    base_pop: in    area_km2: float    growth_pct: float    urban_pct: float
+            def project(self, years: int        return int(round(self.base_pop * ((1.0 + self.growth_pct / 100.0) ** years)))
 
-                    def density(self, years: int) -> float:
-                                return round(self.project(years) / self.area_km2, 2)
+                def urban_pop(self, years: int) -> int:
+                            return int(round(self.project(years) * (self.urban_pct / 100.0)))
 
-                                def simulate_0018() -> dict:
-                                        m = PopulationModel('Nigeria', 229150000, 923768, 1.68, 54.3)
-                                            return {'region': m.region, 'year': 2042, 'pop': m.project(16), 'urban': m.urban_pop(16), 'density': m.density(16), 'meta': asdict(m)}
+                                def density(self, years: int) -> float:
+                                            return round(self.project(years) / self.area_km2, 2)
 
-                                            if __name__ == '__main__':
-                                                    print(json.dumps(simulate_0018(), indent=2))
-                                                    
+                                            def simulate_0018() -> dict:
+                                                    m = PopulationModel('Nigeria', 229150000, 923768, 1.81, 54.3)
+                                                        return {'region': m.region, 'year': 2042, 'pop': m.project(16), 'urban': m.urban_pop(16), 'density': m.density(16), 'meta': asdict(m)}
+
+                                                        if __name__ == '__main__':
+                                                                print(json.dumps(simulate_0018(), indent=2))
+                                                                
